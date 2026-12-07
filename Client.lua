@@ -11,10 +11,13 @@ end
 local internet = component.internet
 
 local serverUrl = "http://127.0.0.1:8000"
+local clientId = "change-me" -- unique name per computer/user, e.g. "alice-main-base"
 local pollInterval = 10 -- seconds
 
 local function ping()
-  local handle, err = internet.request(serverUrl .. "/api/ping", "")
+  local body = '{"client_id":"' .. clientId .. '"}'
+  local headers = { ["Content-Type"] = "application/json" }
+  local handle, err = internet.request(serverUrl .. "/api/ping", body, headers)
   if not handle then
     print("[ping] request failed: " .. tostring(err))
     return
@@ -31,7 +34,7 @@ local function ping()
   end
 end
 
-print("OpenComputer Client started. Server: " .. serverUrl)
+print("OpenComputer Client started. Server: " .. serverUrl .. " (id: " .. clientId .. ")")
 
 while true do
   ping()
