@@ -23,14 +23,23 @@ local function ping(serverUrl)
     return
   end
 
-  while handle.read() do end -- drain response body
-  local code = handle.response and handle.response() or nil
+  -- handle.read() raises an error (e.g. "connection refused") instead of returning nil on failure
+  local ok, readErr = pcall(function()
+    while handle.read() do end
+  end)
+
+  local code, codeErr = nil, nil
+  if handle.response then
+    code, codeErr = handle.response()
+  end
   handle.close()
 
-  if code and code >= 200 and code < 300 then
+  if not ok then
+    print("[ping] " .. serverUrl .. " connection error: " .. tostring(readErr))
+  elseif code and code >= 200 and code < 300 then
     print("[ping] " .. serverUrl .. " connected (HTTP " .. code .. ")")
   else
-    print("[ping] " .. serverUrl .. " responded with HTTP " .. tostring(code))
+    print("[ping] " .. serverUrl .. " responded with HTTP " .. tostring(code) .. " (" .. tostring(codeErr) .. ")")
   end
 end
 
