@@ -10,9 +10,9 @@ end
 
 local internet = component.internet
 
--- One entry per person's locally hosted backend.
+-- One entry per person's publicly reachable backend (e.g. an ngrok/Cloudflare Tunnel URL).
 local serverUrls = {
-  "http://127.0.0.1:8000",
+  "https://rephrase-regulate-showroom.ngrok-free.dev",
 }
 local pollInterval = 10 -- seconds
 
