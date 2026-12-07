@@ -1,14 +1,15 @@
 # Base Management
 
-Starting point: an in-game OpenComputers client pings a locally hosted
-Python website to confirm it can connect. Everything else (status
-reporting, commands, etc.) will be built on top of this once the
-connection works.
+Starting point: a single in-game OpenComputers client pings one or more
+locally hosted Python websites to confirm it can connect. There is only
+one `Client.lua`, but each person can host their own backend/website
+locally and have the client ping it too — the client only makes
+outbound requests, so it just pings every URL in its list.
 
 ## Structure
 
 - `Client.lua` — runs on the in-game OpenComputers computer
-  (requires an Internet Card). Pings the backend every 10 seconds.
+  (requires an Internet Card). Pings each configured backend every 10 seconds.
 - `backend/` — FastAPI server + static website.
   - `main.py` — `/api/ping` (client calls this) and `/api/status` (website calls this).
   - `static/` — website front end showing whether the client is connected.
@@ -25,6 +26,6 @@ Then open http://127.0.0.1:8000 in a browser.
 
 ## In-game client
 
-Copy `Client.lua` to the OpenComputers computer and update
-`serverUrl` in the file to point at the machine running the backend
-(use its LAN IP if the game and server aren't on the same machine).
+Copy `Client.lua` to the OpenComputers computer and add each person's
+backend address to `serverUrls` in the file (use a LAN IP if the game
+and that person's backend aren't on the same machine).
