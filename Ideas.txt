@@ -1,0 +1,12 @@
+Read AE2, automate and manage level maintainers
+
+Check and monitor machines for maintenance issues and power fails, 
+	- Potentially get coordinates and use GTNH-Web-Map (might need installing on server) 
+	to then generate a map 	of issues 
+	- Assign danger levels to specific machine issues and display warnings associated with them
+
+Website and Discord bot options to manage, display and read information
+	- Locally hosted website initially, will have more load times but hosting a dedicated website
+	might be out of our scope
+
+A way to inform the website/bot if the GitHub code for the OpenComputer is the same as the code on the in game device
