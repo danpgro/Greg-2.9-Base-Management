@@ -8,5 +8,3 @@ Check and monitor machines for maintenance issues and power fails,
 Website and Discord bot options to manage, display and read information
 	- Locally hosted website initially, will have more load times but hosting a dedicated website
 	might be out of our scope
-
-A way to inform the website/bot if the GitHub code for the OpenComputer is the same as the code on the in game device
